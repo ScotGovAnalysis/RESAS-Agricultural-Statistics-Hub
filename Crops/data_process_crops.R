@@ -1,4 +1,8 @@
-load(here("Data", "census_data.RData"))
+library(tidyverse)
+library(here)
+
+load(here("Data", "cereals_data.RData"))
+load(here("Data", "oilseed_data.RData"))
 
 main_cereals <- cereals_data %>%
   filter(`Crop/land use` %in% c("Wheat", "Barley total", "Oats total")) %>%
