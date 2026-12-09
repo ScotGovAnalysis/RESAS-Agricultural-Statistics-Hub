@@ -17,7 +17,7 @@ emissions_year <- 2024
 
 fbs_year <-2024-25 
 
-last_update <- "4 November 2026"
+last_update <- "10 December 2026"
 
 #emissions_year 
 

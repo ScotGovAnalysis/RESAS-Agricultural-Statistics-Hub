@@ -1,4 +1,8 @@
-load(here("Data", "census_data.RData"))
+library(tidyverse)
+library(here)
+
+load(here("Data", "cereals_data.RData"))
+load(here("Data", "oilseed_data.RData"))
 
 main_cereals <- cereals_data %>%
   filter(`Crop/land use` %in% c("Wheat", "Barley total", "Oats total")) %>%
@@ -25,20 +29,11 @@ Cereals_census_data_long <- cereals_data_census %>%
     Year = as.integer(Year)
   )
 
-Oilseed_census_data_long <- oilseed_data %>% 
-  pivot_longer(
-    cols = -`Crop/land use`,
-    names_to = "Year",
-    values_to = "Value"
-  ) %>% 
-  mutate(Measure = "Area",
-         `Crop/land use` = as.factor(`Crop/land use`),  
-         Measure = as.factor(Measure),
-         Year = as.integer(Year)
-  )
+Oilseed_census_data_long <- oilseed_area_chart %>% 
+ rename(Value=value)
 
 
-cereals_tiff_data_path <- "//s0196a/ADM-Rural and Environmental Science-Farming Statistics/Agriculture/Source/TIFF/Cereals/"
+cereals_tiff_data_path <- "//stscazfpruks028.file.core.windows.net/adm/Rural and Environmental Science/Farming Statistics/Agriculture/Source/TIFF/Cereals/"
 file_path <- paste0(cereals_tiff_data_path, "CH_data_final.csv")
 
 cereals_tiff_data <- read.csv(file_path, stringsAsFactors = FALSE)
